@@ -52,8 +52,8 @@ button:focus-visible,input:focus-visible{outline:5px solid #fff;outline-offset:3
 #ov.be{opacity:1;visibility:visible}
 .sotet{background:radial-gradient(ellipse 1300px 760px at 50% 46%,#2B2F9E 0%,#151A5C 48%,#080C2B 100%)}
 .kerdes{position:absolute;left:110px;top:420px;width:1700px;height:150px;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;line-height:1.16}
-.valaszok{position:absolute;left:160px;top:592px;width:1600px;display:grid;grid-template-columns:1fr 1fr;grid-gap:34px}
-.valasz{height:142px;border-radius:30px;background:#fff;color:#080C2B;display:flex;align-items:center;padding:0 30px;box-shadow:0 10px 0 #A9B4F2;transition:opacity .3s,transform .3s,background .2s}
+.valaszok{position:absolute;left:160px;top:592px;width:1600px;display:flex;flex-wrap:wrap;justify-content:space-between}
+.valasz{width:783px;margin-bottom:34px;height:142px;border-radius:30px;background:#fff;color:#080C2B;display:flex;align-items:center;padding:0 30px;box-shadow:0 10px 0 #A9B4F2;transition:opacity .3s,transform .3s,background .2s}
 .valasz .b{width:82px;height:82px;border-radius:22px;background:#2B2F9E;color:#fff;font-size:40px;line-height:82px;text-align:center;flex:none;margin-right:28px}
 .valasz .t{flex:1;font-size:54px;font-weight:700;line-height:1.08;min-width:0}
 .valasz .ki{display:flex;flex:none}
@@ -96,12 +96,18 @@ button:focus-visible,input:focus-visible{outline:5px solid #fff;outline-offset:3
 .gomb:disabled{opacity:.4}
 #szunetgomb{position:absolute;right:60px;top:104px;height:56px;padding:0 24px;border-radius:18px;background:#3036A8;font-size:24px}
 
+/* egyszerű grafika gyenge tévékhez */
+.egysz *{animation:none!important;transition:none!important;text-shadow:none!important}
+.egysz .valasz,.egysz .valasz.jo,.egysz .tabla,.egysz .helyes,.egysz .hely,.egysz .gomb,.egysz .eredm div.e{box-shadow:none!important}
+.egysz .tabla.aktiv{border:6px solid #fff}
+.egysz #tv,.egysz .sotet{background:#12164F}
+
 /* kezdőlap, váró */
 .kezdo{position:absolute;left:0;top:0;width:1920px;height:1080px;display:flex;flex-direction:column;align-items:center}
 .kezdo .cim{font-size:190px;line-height:230px;color:#FFC02E;margin-top:120px}
 .kezdo .alcim{font-size:44px;line-height:60px;margin-bottom:auto}
 .kezdo .gombok{display:flex;margin-bottom:90px}
-.kezdo .gomb{height:130px;padding:0 60px;margin:0 18px;font-size:46px}
+.kezdo .gomb{height:120px;padding:0 48px;margin:0 16px;font-size:40px}
 .varo{position:absolute;left:90px;top:130px;width:1740px;height:900px}
 .qr{position:absolute;left:0;top:0;width:560px;height:730px;border-radius:40px;background:#fff;color:#080C2B;text-align:center;padding:36px 36px 0}
 .qr svg{width:488px;height:488px;display:block}
@@ -155,6 +161,10 @@ button:focus-visible,input:focus-visible{outline:5px solid #fff;outline-offset:3
 .lista small{font-size:16px}
 .nagyuz{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:20px;line-height:1.4}
 .nagyuz .u{font-size:30px;line-height:1.25;margin:16px 0 10px;overflow-wrap:anywhere;max-width:100%}
+.tn{overflow:hidden;text-align:left;line-height:1.2;max-height:3.6em}
+.tarsak{display:flex;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.csipke{height:44px;padding:0 14px;margin:0 8px 8px 0;border-radius:14px;background:#3036A8;font-size:16px}
+.csipke.uj{background:none;box-shadow:inset 0 0 0 2px #6C78D8}
 .mezo{width:100%;height:64px;border:0;border-radius:20px;padding:0 20px;font:700 24px Lexend,sans-serif;color:#080C2B;background:#fff;margin-bottom:20px;-webkit-user-select:text;user-select:text}
 .szinek{display:grid;grid-template-columns:1fr 1fr;grid-gap:14px;margin-bottom:20px}
 .szinek button{height:92px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700}
