@@ -735,7 +735,7 @@ function Tel(root, net, pid) {
   var tvEl = $('#tv'), telEl = $('#telbox'), test = document.body;
   Kerdes.temak = (tarol('temak') || Kerdes.temak).filter(function (t) { return TEMAK[t]; }); if (!Kerdes.temak.length) Kerdes.temak = Object.keys(TEMAK);
   Kerdes.szint = tarol('szint') || 'vegyes';
-  function meret() { var b = $('#tvbox').getBoundingClientRect(); if (b.width) tvEl.style.transform = 'scale(' + Math.min(b.width / 1920, b.height / 1080) + ')'; }
+  function meret() { var b = $('#tvbox').getBoundingClientRect(); if (b.width) tvEl.style.transform = 'scale(' + Math.min(b.width / 1920, b.height / 1080) + ')'; var t = telEl.clientHeight; telEl.className = t && t < 480 ? 'kicsi' : ''; }
   window.addEventListener('resize', meret); window.addEventListener('orientationchange', function () { setTimeout(meret, 300); });
   // tévé-távirányító: a nyilak a gombok között lépkednek
   document.addEventListener('keydown', function (e) {
@@ -779,11 +779,11 @@ function Tel(root, net, pid) {
     meret();
   }
   function telKezdo() {
-    var db = dbCim(FIREBASE_URL); test.className = 'csaktel';
+    var db = dbCim(FIREBASE_URL); test.className = 'csaktel'; meret();
     telEl.innerHTML = '<div class="tel"><div class="lap"><div class="nagyuz"><div class="u" style="font-size:44px;color:#FFC02E">HÓDÍTÓ</div>' + (CSAK_PROBA ? 'Próbáld ki két robot ellen. Fent látod a tévét, lent a telefonod.' : 'Nyisd meg ezt az oldalt a tévén vagy egy laptopon, aztán olvasd be a képernyőn látható QR-kódot.') + '</div>' + (db ? '<input class="mezo" id="kod" maxlength="4" placeholder="Szoba kódja" aria-label="Szoba kódja" autocomplete="off" style="text-transform:uppercase;text-align:center"><button class="gomb nagygomb" id="kb" style="margin-bottom:20px">Belépés</button>' : '') + '<button class="gomb kek nagygomb" id="kp">Kipróbálom egyedül</button></div></div>';
     $('#kp').onclick = proba; if (db) $('#kb').onclick = function () { var k = $('#kod').value.trim().toUpperCase(); if (/^[A-Z]{4}$/.test(k)) telefon(k, db); };
   }
-  function telefon(kod, db) { test.className = 'csaktel'; new Tel(telEl, new FireNet(db, kod), azon('pid')); }
+  function telefon(kod, db) { test.className = 'csaktel'; meret(); new Tel(telEl, new FireNet(db, kod), azon('pid')); }
 
   var szoba = String(PARAM.szoba || '').toUpperCase(), d = dbCim(PARAM.db) || dbCim(FIREBASE_URL);
   if (/^[A-Z]{4}$/.test(szoba) && d) telefon(szoba, d); else kezdolap();
