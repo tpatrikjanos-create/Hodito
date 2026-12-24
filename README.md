@@ -2,15 +2,13 @@
 
 Magyar kvíz- és hódítójáték tévére és telefonokra, 2–4 játékosnak vagy csapatnak (legfeljebb 16 fő). A térkép a tévén látszik, mindenki a saját telefonján válaszol. Játékmester nem kell, az üres helyekre robot ülhet.
 
-## Beüzemelés (egyszer kell)
+## Feltöltés (cPanel)
 
-1. **Weboldal:** a GitHubon Settings → Pages → Branch: `main` → Save.
-2. **Adatbázis:** a [Firebase konzolban](https://console.firebase.google.com) hozz létre egy projektet, majd Realtime Database → Create database.
-3. **Szabály:** a Rules fülre másold be, majd Publish:
-   ```json
-   {"rules":{"hodito":{"$szoba":{".read":true,".write":true}}}}
-   ```
-4. **Cím:** az adatbázis címét írd a `jatek.js` elején a `FIREBASE_URL` értékébe. Ha üres, a játék a tévén kéri be.
+1. Fájlkezelőben hozz létre egy mappát, például `public_html/hodito`.
+2. Töltsd fel bele ezt a kettőt: `index.html` és `szoba.php`.
+3. Nyisd meg a tévén a címét (például `https://fontosnap.hu/hodito`), és nyomd meg: **Játék a tévén**. A telefonok beolvassák a QR-kódot.
+
+Adatbázis nem kell. A `szoba.php` magától létrehoz egy `szobak` mappát, és az egy napnál régebbi szobákat új játék indításakor törli. GitHub Pages-en csak a próba működik, mert ott nincs PHP.
 
 ## Csapatok
 
@@ -31,10 +29,8 @@ A váróban kapcsolható az **Egyszerű grafika**: nincs animáció, fény és k
 
 ## Fájlok
 
-- `index.html` – felépítés és kinézet
-- `jatek.js` – játékmenet, tévés és telefonos nézet, hangok, kapcsolat
-- `kerdesek.js` – kérdésbank (szerkeszthető, soronként egy kérdés)
-- `terkep.js` – a 19 vármegye
+- `index.html` – az egész játék, számozott részekben: 1. kinézet, 2. kérdések, 3. térkép, 4. játék, 5. QR-kód, 6. betűk
+- `szoba.php` – az üzenetek átadása a tévé és a telefonok között
 
 Teszteléshez: `?gyors=6` hatszoros sebességgel játszik, `?grafika=egyszeru` az egyszerű grafikát mutatja.
 
