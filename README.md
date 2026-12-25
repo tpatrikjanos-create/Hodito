@@ -27,7 +27,8 @@ A váróban bármelyik térkép szabadon választható, a csapatok számától f
 - **Hosszú hadjárat:** mindenki maga választ várat. Legfeljebb 6 körben kijelöltök egy szomszédos megyét, és jó válasszal megkapjátok (200 pont). A maradékot tippkérdések osztják el (300 pont). 6 harci kör.
 - **Várak:** 3 torony, 1000 pont. Toronyonként egy győztes kérdés; ha mind ledől, a támadó megkapja a védő összes megyéjét (a megyék megtartják az értéküket), a vár helyén pedig rom marad a régi gazda zászlajával.
 - **Háború:** körönként mindenki egyszer támad szomszédos megyét, az utolsó körben bárhová. A támadó és a védő ugyanarra a kérdésre felel; ha mindkettő tudja, tipp dönt. Az elfoglalt megye 400 pontot ér, és utána annyi is marad. A térképen minden megye alatt látszik az értéke. Sikeres védés +100. A többiek jó válasza +50.
-- **Lázadó:** akinek nem maradt megyéje, a saját körében bárhol visszatérhet (várat nem támadhat).
+- **Lázadó:** akinek nem maradt megyéje, az egyik körben erőt gyűjt, a következőben bárhol megpróbálhat visszatérni (várat nem támadhat). Két elbukott lázadás után végleg kiesik, és a rangsor végére kerül. Ha visszatért, a számláló nullázódik.
+- **Új vár:** akinek van megyéje, de nincs vára, támadás helyett várat építhet egy saját megyéjén: jó válaszra 1 toronnyal áll fel, 1000 pontot ér, és később tovább bővíthető.
 - **Toronyépítés:** támadás helyett a saját vár is választható, jó válaszra visszaépül egy torony.
 
 ## Titkos segítségek
