@@ -19,7 +19,7 @@ Egy színre legfeljebb 4-en ülhetnek. Egyszerre egy ember játszik, minden új 
 - **Villámháború:** a várakat a gép sorsolja. Terjeszkedésnél a legjobb tipp 2, a második 1 megyét ér (200 pont). 4 harci kör, az utolsóban pontsorrendben támadtok.
 - **Hosszú hadjárat:** mindenki maga választ várat. Legfeljebb 6 körben kijelöltök egy szomszédos megyét, és jó válasszal megkapjátok (200 pont). A maradékot tippkérdések osztják el (300 pont). 6 harci kör.
 - **Várak:** 3 torony, 1000 pont. Toronyonként egy győztes kérdés; ha mind ledől, a támadó megkapja a védő összes megyéjét.
-- **Háború:** körönként mindenki egyszer támad szomszédos megyét, az utolsó körben bárhová. A támadó és a védő ugyanarra a kérdésre felel; ha mindkettő tudja, tipp dönt. Elfoglalt megye 400 pont, sikeres védés +100. A többiek jó válasza +50.
+- **Háború:** körönként mindenki egyszer támad szomszédos megyét, az utolsó körben bárhová. A támadó és a védő ugyanarra a kérdésre felel; ha mindkettő tudja, tipp dönt. Elfoglalt megye 400 pont, és minden további gazdacserénél 100-zal többet ér (500, 600…); az ilyen megyén a térkép kiírja az értékét. Sikeres védés +100. A többiek jó válasza +50.
 - **Lázadó:** akinek nem maradt megyéje, a saját körében bárhol visszatérhet (várat nem támadhat).
 - **Toronyépítés:** támadás helyett a saját vár is választható, jó válaszra visszaépül egy torony.
 
@@ -38,7 +38,7 @@ A kezdőlapon a **Teszt mód** egy képernyőn mutatja a tévét és négy telef
 
 Teszteléshez: `?gyors=6` hatszoros sebességgel játszik, `?rajz=2d` WebGL nélkül rajzol.
 
-`eszkoz/regikod.js` a régi tévéknek szóló másolatot frissíti. Csak akkor kell lefuttatni, ha a 4. rész kódja változott; a kérdések szerkesztése után nem. A szerverre nem kell feltölteni.
+`eszkoz/regikod.js` a régi tévéknek szóló másolatot frissíti. Csak akkor kell lefuttatni, ha a 4. rész kódja változott; a kérdések szerkesztése után nem. `eszkoz/hangok.py` a hangokat állítja elő. Az `eszkoz` mappát nem kell a szerverre feltölteni.
 
 ## Források
 
