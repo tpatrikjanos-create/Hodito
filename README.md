@@ -30,6 +30,16 @@ A váróban bármelyik térkép szabadon választható, a csapatok számától f
 - **Lázadó:** akinek nem maradt megyéje, a saját körében bárhol visszatérhet (várat nem támadhat).
 - **Toronyépítés:** támadás helyett a saját vár is választható, jó válaszra visszaépül egy torony.
 
+## Titkos segítségek
+
+Csapatonként mindegyik egyszer használható, és csak a saját telefonon látszik. A váróban kikapcsolható.
+
+- **Felező:** két rossz válasz eltűnik.
+- **Dupla pont:** ha nyersz a kérdéssel, még egyszer megkapod a pontot (foglalás +400, védés +100, bónusz +50, ledőlt torony +200).
+- **Pajzs:** ha megtámadnak és veszítesz, a megye vagy a torony megmarad.
+
+A telefon rezeg és szól, ha megtámadnak, elveszítesz valamit, vagy te jössz. iPhone-on rezgés nincs, ott a képernyő remeg.
+
 ## Teszt mód
 
 A kezdőlapon a **Teszt mód** egy képernyőn mutatja a tévét és négy telefont. A telefonok maguktól játszanak, de bármikor beléjük lehet nyúlni. Az „Ugrás ide” listával egy-egy jelenet (várostrom, lázadó, eredményhirdetés…) azonnal elindítható.
@@ -40,11 +50,11 @@ A kezdőlapon a **Teszt mód** egy képernyőn mutatja a tévét és négy telef
 
 ## Fájlok
 
-- `index.html` – az egész játék, számozott részekben: 1. kinézet, 2. kérdések, 3. térkép, 4. játék, régi tévéknek szóló gépi másolat, 5. QR-kód, 6. betűk
+- `index.html` – az egész játék, számozott részekben: 1. kinézet, 2. kérdések, 3. térkép, 4. játék, régi tévéknek szóló gépi másolat, 5. QR-kód, 6. betűk, 7. telefonhangok
 - `hangok.js` – hangeffektek és 13 háttérzene; csak a tévé tölti le, a telefonoknak nem kell. Ha hiányzik, a játék hang nélkül megy.
 - `szoba.php` – az üzenetek átadása a tévé és a telefonok között
 
-Teszteléshez: `?gyors=6` hatszoros sebességgel játszik, `?rajz=2d` WebGL nélkül rajzol. A játék tempója a 4. rész elején a `TEMPO` számmal állítható (nagyobb = lassabb).
+Teszteléshez: `?gyors=6` hatszoros sebességgel játszik, `?rajz=2d` WebGL nélkül rajzol. A játék tempója a 4. rész elején a `TEMPO` számmal állítható (nagyobb = lassabb), a jelenetek közti átvezető hossza az `ATKOTES` számmal (ezredmásodperc).
 
 `eszkoz/regikod.js` a régi tévéknek szóló másolatot frissíti. Csak akkor kell lefuttatni, ha a 4. rész kódja változott; a kérdések szerkesztése után nem. `eszkoz/hangok.py` az effekteket, `eszkoz/zene.py` a háttérzenéket állítja elő. Az `eszkoz` mappát nem kell a szerverre feltölteni.
 
