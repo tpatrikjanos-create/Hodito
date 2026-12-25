@@ -25,8 +25,8 @@ A váróban bármelyik térkép szabadon választható, a csapatok számától f
 
 - **Villámháború:** a várakat a gép sorsolja. Terjeszkedésnél a legjobb tipp 2, a második 1 megyét ér (200 pont). 4 harci kör, az utolsóban pontsorrendben támadtok.
 - **Hosszú hadjárat:** mindenki maga választ várat. Legfeljebb 6 körben kijelöltök egy szomszédos megyét, és jó válasszal megkapjátok (200 pont). A maradékot tippkérdések osztják el (300 pont). 6 harci kör.
-- **Várak:** 3 torony, 1000 pont. Toronyonként egy győztes kérdés; ha mind ledől, a támadó megkapja a védő összes megyéjét.
-- **Háború:** körönként mindenki egyszer támad szomszédos megyét, az utolsó körben bárhová. A támadó és a védő ugyanarra a kérdésre felel; ha mindkettő tudja, tipp dönt. A megye az első elfoglalásakor egyszer 100 ponttal drágul (200-ból 300, a felosztott 300-asból 400), utána már nem; az ilyen megyén a térkép kiírja az értékét. Sikeres védés +100. A többiek jó válasza +50.
+- **Várak:** 3 torony, 1000 pont. Toronyonként egy győztes kérdés; ha mind ledől, a támadó megkapja a védő összes megyéjét (a megyék megtartják az értéküket), a vár helyén pedig rom marad a régi gazda zászlajával.
+- **Háború:** körönként mindenki egyszer támad szomszédos megyét, az utolsó körben bárhová. A támadó és a védő ugyanarra a kérdésre felel; ha mindkettő tudja, tipp dönt. Az elfoglalt megye 400 pontot ér, és utána annyi is marad. A térképen minden megye alatt látszik az értéke. Sikeres védés +100. A többiek jó válasza +50.
 - **Lázadó:** akinek nem maradt megyéje, a saját körében bárhol visszatérhet (várat nem támadhat).
 - **Toronyépítés:** támadás helyett a saját vár is választható, jó válaszra visszaépül egy torony.
 
@@ -44,7 +44,7 @@ A kezdőlapon a **Teszt mód** egy képernyőn mutatja a tévét és négy telef
 - `hangok.js` – hangeffektek és 13 háttérzene; csak a tévé tölti le, a telefonoknak nem kell. Ha hiányzik, a játék hang nélkül megy.
 - `szoba.php` – az üzenetek átadása a tévé és a telefonok között
 
-Teszteléshez: `?gyors=6` hatszoros sebességgel játszik, `?rajz=2d` WebGL nélkül rajzol.
+Teszteléshez: `?gyors=6` hatszoros sebességgel játszik, `?rajz=2d` WebGL nélkül rajzol. A játék tempója a 4. rész elején a `TEMPO` számmal állítható (nagyobb = lassabb).
 
 `eszkoz/regikod.js` a régi tévéknek szóló másolatot frissíti. Csak akkor kell lefuttatni, ha a 4. rész kódja változott; a kérdések szerkesztése után nem. `eszkoz/hangok.py` az effekteket, `eszkoz/zene.py` a háttérzenéket állítja elő. Az `eszkoz` mappát nem kell a szerverre feltölteni.
 

@@ -43,14 +43,14 @@ def dob(L): return [(t,'dob',n,.2,v) for t,n,v in L]
 def szorp(d=1.,f0=2400,f1=120): return suhan(d,f0,f1)
 def sziv(t,v=100): return [(t,47,33,.25,v),(t+.26,47,33,.25,int(v*.72))]
 # --- apró jelzések
-H['lep']=terem(ren([(0,24,62,.25,85),(0,32,38,.15,60)],.5),.8,.15)
+t=T(.16);x=np.sin(2*np.pi*(150+60*np.exp(-t*60))*t)*np.exp(-t*42)+.12*bp(rng.standard_normal(len(t)),500,1800)*np.exp(-t*120);H['lep']=x   # tompa, puha koppanás
 H['szam']=ren([(0,115,60,.05,60)],.12)
 H['tikk']=terem(ren([(0,115,55,.06,110),(0,47,40,.1,60)],.3),.6,.12)
 H['tikk2']=terem(ren([(0,116,45,.2,112),(0,115,62,.06,105),(0,47,43,.2,90)],.45),.7,.14)
 x=ren([(0,47,36,.6,122),(0,43,36,.7,110),(0,14,55,.7,60)]+ak(0,48,[48,55],.6,75),1.4);H['zar']=terem(add(x,bumm(.9,90,33),0,.7),1.5,.28)   # válasz lezárva
 # --- a hat szín jele
 H['cs_r']=terem(ren([(0,60,55,.22,112),(.24,60,60,.8,122)]+ak(.24,61,[48,55],.7,95)+[(.24,47,36,.6,110)],1.6),1.6,.3)
-H['cs_b']=terem(ren([(i*.1,46,n,.9,95) for i,n in enumerate([48,55,60,63,67])]+ak(.4,48,[48,55,63],.8,80),1.7),1.8,.32)
+H['cs_b']=terem(ren(ak(0,48,[48,55],.35,92)+ak(.36,48,[51,58,63],.9,104)+[(0,42,48,.35,95),(.36,42,55,.9,105),(.36,47,39,.5,95)],1.7),1.8,.32)
 H['cs_g']=terem(ren([(0,74,67,.2,105),(.2,74,70,.14,100),(.34,74,67,.14,100),(.48,74,72,.7,112)]+ak(0,24,[48,55],.4,90)+ak(.48,24,[48,55,60],.7,95),1.6),1.5,.28)
 H['cs_y']=terem(ren([(0,14,60,1.,110),(.3,14,67,1.,115)]+ak(.3,57,[48,55],.7,95),1.7),1.8,.32)
 H['cs_l']=terem(ren(ak(0,19,[48,55,60],.3,95)+ak(.32,19,[46,53,58,62],.25,95)+ak(.6,19,[48,55,60,63],.7,105),1.7),1.9,.34)
@@ -81,6 +81,13 @@ H['kilo']=add(suhan(.6)*1.0,ren([(0,'dob',41,.2,100)],.6),0,.6)
 x=np.zeros(int(1.6*SR));add(x,bumm(1.3,130,28),0,1.1);add(x,zaj(1.4,70,1900,lambda t:np.exp(-t*6)),0,.9);add(x,ko(1.4,18),.05,.4);H['becsap']=terem(x,1.6,.28)
 x=ko(2.6,60);add(x,bumm(1.5,110,28),0,1.4);add(x,bumm(1.,80,32),.42,.8);add(x,ren([(0,14,43,2.,95)],2.6),0,.5);H['torony']=terem(x,2.1,.33)
 H['oszlop']=terem(add(ren([(0,47,40,.4,112),(.0,43,40,.6,105),(0,48,52,.5,80)],1.),bumm(.5,95,40),0,.45),1.3,.24)
+# nagy robbanás, tűzropogás, színhullám
+x=np.zeros(int(3.2*SR));add(x,bumm(2.6,120,24),0,1.5);add(x,bumm(1.2,210,40),0,.7);add(x,zaj(3.,60,3800,lambda t:np.exp(-t*3.6)),0,1.);add(x,zaj(.35,900,9000,lambda t:np.exp(-t*22)),0,.8);add(x,ko(2.8,40),.25,.5);H['robbanas']=terem(np.tanh(x*.9),2.2,.32)
+n=int(4.6*SR);x=lp(rng.standard_normal(n),260)*1.2+bp(rng.standard_normal(n),300,1400)*.18
+for i in range(170):
+    t0=rng.uniform(0,4.45);l=rng.uniform(.004,.02);k=T(l*3);add(x,bp(rng.standard_normal(len(k)+64),1200,6500)[:len(k)]*np.exp(-k/l*2.2),t0,rng.uniform(.4,2.4))
+u=np.arange(n)/n;H['tuz']=x*np.clip(u*9,0,1)*np.clip((1-u)*2.6,0,1)
+x=suhan(1.6,180,1500)+.6*np.concatenate([np.zeros(int(.3*SR)),suhan(1.3,1200,300)]);x=add(x,ren(ak(.0,48,[48,55,60],1.5,74)+ak(.0,52,[60,67],1.5,70),1.6),0,1.1);H['mos']=terem(x,1.5,.28)
 def kopp(t,v=1.):   # kőfaragó kalapács
     return t,v
 x=ren(ak(.75,57,[43,50],.9,100)+ak(.75,60,[55,59,62],.9,108)+[(.75,47,31,.9,122)],2.2)
@@ -114,7 +121,7 @@ ev=[(t,60,n,d,120) for t,n,d in m]+[(t,56,n,d,105) for t,n,d in m]+[(t,57,n-12,d
 for t,c,d in[(0,[48,55,60,63],.95),(1.,[46,53,58,62],.95),(2.,[44,51,56,60],.95),(3.,[43,50,55,59],.95),(4.,[41,48,53,56],.95),(5.,[43,50,55,59],.95),(6.,[48,55,60,64,67],2.4)]: ev+=ak(t,48,c,d,100)+ak(t,52,[n+12 for n in c[1:]],d,104)+[(t,47,c[0]-12,.8,120),(t,116,36,.4,110),(t+.5,116,36,.3,80)]+ak(t,19,c[:3],d,60)
 ev+=[(5.4+i*.05,47,43,.05,50+i*6) for i in range(12)]+[(6.,14,60,2.4,120),(6.5,14,67,2.,100),(7.,14,72,1.8,100),(6.,'dob',49,2.4,115)]
 H['gyoztes']=terem(ren(ev,9.2),2.6,.36)
-szint=dict(lep=.35,tikk=.45,tikk2=.6,szam=.14,zar=.6,oszlop=.75,kilo=.6,pereg=.6,atad=.6,ertek=.55,cs_r=.7,cs_b=.7,cs_g=.65,cs_y=.65,cs_l=.65,cs_f=.7,rossz=.85,z1=.34,z2=.38,z3=.44,z4=.5,z5=.46,z_v=.32)
+szint=dict(tuz=.42,mos=.6,lep=.3,tikk=.45,tikk2=.6,szam=.14,zar=.6,oszlop=.75,kilo=.6,pereg=.6,atad=.6,ertek=.55,cs_r=.7,cs_b=.7,cs_g=.65,cs_y=.65,cs_l=.65,cs_f=.7,rossz=.85,z1=.34,z2=.38,z3=.44,z4=.5,z5=.46,z_v=.32)
 os.makedirs('/tmp/hang/o',exist_ok=True);tot=0;out={}
 for k,x in H.items():
     x=np.asarray(x,float);x=x/np.abs(x).max()*.93*szint.get(k,.95)
