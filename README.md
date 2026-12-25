@@ -1,6 +1,6 @@
 # Hódító
 
-Magyar kvíz- és hódítójáték tévére és telefonokra, 2–4 játékosnak vagy csapatnak (legfeljebb 16 fő). A térkép a tévén látszik, mindenki a saját telefonján válaszol. Játékmester nem kell, az üres helyekre robot ülhet.
+Magyar kvíz- és hódítójáték tévére és telefonokra, 2–6 játékosnak vagy csapatnak (legfeljebb 24 fő). A térkép a tévén látszik, mindenki a saját telefonján válaszol. Játékmester nem kell, az üres helyekre robot ülhet.
 
 ## Feltöltés (cPanel)
 
@@ -14,12 +14,19 @@ Adatbázis nem kell. A `szoba.php` magától létrehoz egy `szobak` mappát, és
 
 Egy színre legfeljebb 4-en ülhetnek. Egyszerre egy ember játszik, minden új kérdésnél a csapat következő tagja jön. Akinek nincs telefonja, azt egy csapattárs telefonjára lehet beírni; ilyenkor a játék szól, hogy adjátok át.
 
+## Térképek
+
+- **Magyarország:** 19 megye, 4 csapatig ez az alap.
+- **Nagy-Magyarország:** 63 vármegye (1910 körül, Horvátország-Szlavónia nélkül), 5 csapattól ez az alap. Hogy a játék ne legyen hosszabb, terjeszkedéskor egy választás több szomszédos megyét ér (villámháborúban 4, hosszú hadjáratban 2).
+
+A váróban bármelyik térkép szabadon választható, a csapatok számától függetlenül.
+
 ## Szabályok
 
 - **Villámháború:** a várakat a gép sorsolja. Terjeszkedésnél a legjobb tipp 2, a második 1 megyét ér (200 pont). 4 harci kör, az utolsóban pontsorrendben támadtok.
 - **Hosszú hadjárat:** mindenki maga választ várat. Legfeljebb 6 körben kijelöltök egy szomszédos megyét, és jó válasszal megkapjátok (200 pont). A maradékot tippkérdések osztják el (300 pont). 6 harci kör.
 - **Várak:** 3 torony, 1000 pont. Toronyonként egy győztes kérdés; ha mind ledől, a támadó megkapja a védő összes megyéjét.
-- **Háború:** körönként mindenki egyszer támad szomszédos megyét, az utolsó körben bárhová. A támadó és a védő ugyanarra a kérdésre felel; ha mindkettő tudja, tipp dönt. Elfoglalt megye 400 pont, és minden további gazdacserénél 100-zal többet ér (500, 600…); az ilyen megyén a térkép kiírja az értékét. Sikeres védés +100. A többiek jó válasza +50.
+- **Háború:** körönként mindenki egyszer támad szomszédos megyét, az utolsó körben bárhová. A támadó és a védő ugyanarra a kérdésre felel; ha mindkettő tudja, tipp dönt. A megye az első elfoglalásakor egyszer 100 ponttal drágul (200-ból 300, a felosztott 300-asból 400), utána már nem; az ilyen megyén a térkép kiírja az értékét. Sikeres védés +100. A többiek jó válasza +50.
 - **Lázadó:** akinek nem maradt megyéje, a saját körében bárhol visszatérhet (várat nem támadhat).
 - **Toronyépítés:** támadás helyett a saját vár is választható, jó válaszra visszaépül egy torony.
 
@@ -44,5 +51,5 @@ Teszteléshez: `?gyors=6` hatszoros sebességgel játszik, `?rajz=2d` WebGL nél
 
 - Kérdések: [akijoe/honfoglalo](https://github.com/akijoe/honfoglalo) (MIT, © 2026 akijoe), a régi Honfoglaló eredeti kérdései nélkül. A beküldött kérdések eredete nem tisztázott: eladás előtt cserélendők.
 - Hangok: FluidR3 GM hangszermintákból (MIT) és saját zajokból készítve.
-- Megyehatárok: Natural Earth (közkincs). QR-kód: qrcode-generator (MIT, © Kazuhiko Arase). Betűk: Lexend, Unbounded (SIL OFL).
+- Megyehatárok: Natural Earth (közkincs). Történelmi vármegyék: [Vardle](https://github.com/OregSamSas/vardle) (MIT, © 2023 Oreg Sam), ennek forrása a Wikimedia Commons „Kingdom of Hungary counties-2” térképe; eladás előtt annak licencét is ellenőrizni kell. QR-kód: qrcode-generator (MIT, © Kazuhiko Arase). Betűk: Lexend, Unbounded (SIL OFL).
 - Saját játék, nem áll kapcsolatban a Honfoglaló kiadójával.
