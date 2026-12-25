@@ -5,7 +5,7 @@ Magyar kvíz- és hódítójáték tévére és telefonokra, 2–6 játékosnak 
 ## Feltöltés (cPanel)
 
 1. Fájlkezelőben hozz létre egy mappát, például `public_html/hodito`.
-2. Töltsd fel bele ezt a kettőt: `index.html` és `szoba.php`.
+2. Töltsd fel bele ezt a hármat: `index.html`, `szoba.php` és `hangok.js`.
 3. Nyisd meg a tévén a címét (például `https://fontosnap.hu/hodito`), és nyomd meg: **Játék a tévén**. A telefonok beolvassák a QR-kódot.
 
 Adatbázis nem kell. A `szoba.php` magától létrehoz egy `szobak` mappát, és az egy napnál régebbi szobákat új játék indításakor törli. GitHub Pages-en csak a próba működik, mert ott nincs PHP.
@@ -40,12 +40,13 @@ A kezdőlapon a **Teszt mód** egy képernyőn mutatja a tévét és négy telef
 
 ## Fájlok
 
-- `index.html` – az egész játék, számozott részekben: 1. kinézet, 2. kérdések, 3. térkép, 4. játék, régi tévéknek szóló gépi másolat, 5. QR-kód, 6. betűk, 7. hangok
+- `index.html` – az egész játék, számozott részekben: 1. kinézet, 2. kérdések, 3. térkép, 4. játék, régi tévéknek szóló gépi másolat, 5. QR-kód, 6. betűk
+- `hangok.js` – hangeffektek és 13 háttérzene; csak a tévé tölti le, a telefonoknak nem kell. Ha hiányzik, a játék hang nélkül megy.
 - `szoba.php` – az üzenetek átadása a tévé és a telefonok között
 
 Teszteléshez: `?gyors=6` hatszoros sebességgel játszik, `?rajz=2d` WebGL nélkül rajzol.
 
-`eszkoz/regikod.js` a régi tévéknek szóló másolatot frissíti. Csak akkor kell lefuttatni, ha a 4. rész kódja változott; a kérdések szerkesztése után nem. `eszkoz/hangok.py` a hangokat állítja elő. Az `eszkoz` mappát nem kell a szerverre feltölteni.
+`eszkoz/regikod.js` a régi tévéknek szóló másolatot frissíti. Csak akkor kell lefuttatni, ha a 4. rész kódja változott; a kérdések szerkesztése után nem. `eszkoz/hangok.py` az effekteket, `eszkoz/zene.py` a háttérzenéket állítja elő. Az `eszkoz` mappát nem kell a szerverre feltölteni.
 
 ## Források
 
