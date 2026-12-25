@@ -23,19 +23,26 @@ Egy színre legfeljebb 4-en ülhetnek. Egyszerre egy ember játszik, minden új 
 - **Lázadó:** akinek nem maradt megyéje, a saját körében bárhol visszatérhet (várat nem támadhat).
 - **Toronyépítés:** támadás helyett a saját vár is választható, jó válaszra visszaépül egy torony.
 
-## Gyenge tévé
+## Teszt mód
 
-A váróban kapcsolható az **Egyszerű grafika**: nincs animáció, fény és konfetti. Ha a tévé akadozik, a játék magától erre vált.
+A kezdőlapon a **Teszt mód** egy képernyőn mutatja a tévét és négy telefont. A telefonok maguktól játszanak, de bármikor beléjük lehet nyúlni. Az „Ugrás ide” listával egy-egy jelenet (várostrom, lázadó, eredményhirdetés…) azonnal elindítható.
+
+## Tévék
+
+2015-ös vagy újabb okostévére készült. A mozgó képet a tévé grafikus chipje rajzolja (WebGL); ha az nincs, sima vászonra vált. Ha a tévé nem bírja, a játék magától kisebb felbontásra, majd egyenletes 30 kép/mp-re vált, az animációk megmaradnak. A váróban a **Kép** gombbal kézzel is állítható, alul kis betűvel látszik, mit bír a tévé.
 
 ## Fájlok
 
-- `index.html` – az egész játék, számozott részekben: 1. kinézet, 2. kérdések, 3. térkép, 4. játék, 5. QR-kód, 6. betűk
+- `index.html` – az egész játék, számozott részekben: 1. kinézet, 2. kérdések, 3. térkép, 4. játék, régi tévéknek szóló gépi másolat, 5. QR-kód, 6. betűk, 7. hangok
 - `szoba.php` – az üzenetek átadása a tévé és a telefonok között
 
-Teszteléshez: `?gyors=6` hatszoros sebességgel játszik, `?grafika=egyszeru` az egyszerű grafikát mutatja.
+Teszteléshez: `?gyors=6` hatszoros sebességgel játszik, `?rajz=2d` WebGL nélkül rajzol.
+
+`eszkoz/regikod.js` a régi tévéknek szóló másolatot frissíti. Csak akkor kell lefuttatni, ha a 4. rész kódja változott; a kérdések szerkesztése után nem. A szerverre nem kell feltölteni.
 
 ## Források
 
 - Kérdések: [akijoe/honfoglalo](https://github.com/akijoe/honfoglalo) (MIT, © 2026 akijoe), a régi Honfoglaló eredeti kérdései nélkül. A beküldött kérdések eredete nem tisztázott: eladás előtt cserélendők.
+- Hangok: FluidR3 GM hangszermintákból (MIT) és saját zajokból készítve.
 - Megyehatárok: Natural Earth (közkincs). QR-kód: qrcode-generator (MIT, © Kazuhiko Arase). Betűk: Lexend, Unbounded (SIL OFL).
 - Saját játék, nem áll kapcsolatban a Honfoglaló kiadójával.
