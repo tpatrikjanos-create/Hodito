@@ -5,7 +5,7 @@ Magyar kvíz- és hódítójáték tévére és telefonokra, 2–6 játékosnak 
 ## Feltöltés (cPanel)
 
 1. Fájlkezelőben hozz létre egy mappát, például `public_html/hodito`.
-2. Töltsd fel bele ezt a hármat: `index.html`, `szoba.php` és `hangok.js`.
+2. Töltsd fel bele ezeket: `index.html`, `szoba.php`, `hangok.js` és `.htaccess` (ez utóbbi rejtett fájl, nélküle is megy a játék).
 3. Nyisd meg a tévén a címét (például `https://fontosnap.hu/hodito`), és nyomd meg: **Játék a tévén**. A telefonok beolvassák a QR-kódot.
 
 Adatbázis nem kell. A `szoba.php` magától létrehoz egy `szobak` mappát, és az egy napnál régebbi szobákat új játék indításakor törli. GitHub Pages-en csak a próba működik, mert ott nincs PHP.
@@ -23,7 +23,7 @@ A váróban bármelyik térkép szabadon választható, a csapatok számától f
 
 ## Szabályok
 
-- **Villámháború:** a várakat a gép sorsolja. Terjeszkedésnél a legjobb tipp 2, a második 1 megyét ér (200 pont). 4 harci kör, az utolsóban pontsorrendben támadtok.
+- **Villámháború:** a várakat a gép sorsolja. Terjeszkedésnél a legjobb tipp 2, a második 1 megyét ér (200 pont). 5 harci kör, az utolsóban pontsorrendben támadtok.
 - **Hosszú hadjárat:** mindenki maga választ várat. Legfeljebb 6 körben kijelöltök egy szomszédos megyét, és jó válasszal megkapjátok (200 pont). A maradékot tippkérdések osztják el (300 pont). 6 harci kör.
 - **Várak:** 3 torony, 1000 pont. Toronyonként egy győztes kérdés; ha mind ledől, a támadó megkapja a védő összes megyéjét (a megyék megtartják az értéküket), a vár helyén pedig rom marad a régi gazda zászlajával.
 - **Háború:** körönként mindenki egyszer támad szomszédos megyét, az utolsó körben bárhová. A támadó és a védő ugyanarra a kérdésre felel; ha mindkettő tudja, tipp dönt. Az elfoglalt megye 400 pontot ér, és utána annyi is marad. A térképen minden megye alatt látszik az értéke. Sikeres védés +100. A többiek jó válasza +50.
@@ -43,7 +43,7 @@ A telefon rezeg és szól, ha megtámadnak, elveszítesz valamit, vagy te jössz
 
 ## Teszt mód
 
-A kezdőlapon a **Teszt mód** egy képernyőn mutatja a tévét és négy telefont. A telefonok maguktól játszanak, de bármikor beléjük lehet nyúlni. Az „Ugrás ide” listával egy-egy jelenet (várostrom, lázadó, eredményhirdetés…) azonnal elindítható.
+A teszt módnak szándékosan nincs gombja: a kezdőlapon ötször, gyorsan kell a HÓDÍTÓ feliratra koppintani. Egy képernyőn mutatja a tévét és négy telefont. A telefonok maguktól játszanak, de bármikor beléjük lehet nyúlni. Az „Ugrás ide” listával egy-egy jelenet (várostrom, lázadó, eredményhirdetés…) azonnal elindítható.
 
 ## Tévék
 

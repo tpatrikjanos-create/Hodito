@@ -1,0 +1,9 @@
+# Frissítés után mindenki azonnal az új változatot kapja, a telefonok pedig tömörítve töltik le az oldalt.
+<IfModule mod_headers.c>
+  <Files "index.html">
+    Header set Cache-Control "no-cache"
+  </Files>
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html
+</IfModule>

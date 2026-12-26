@@ -2261,7 +2261,7 @@ var CSAK_PROBA = /claude/.test(location.hostname);   // a claude.ai-os próbaold
 
 var IDO = { abcd: 20, tipp: 30, valaszt: 30 };   // másodperc
 var PONT = { bazis: 1000, terj: 200, oszt: 300, foglal: 400, ved: 100, bonusz: 50 };
-var MOD = { villam: { nev: 'Villámháború', kor: 4 }, hosszu: { nev: 'Hosszú hadjárat', kor: 6 } };
+var MOD = { villam: { nev: 'Villámháború', kor: 5 }, hosszu: { nev: 'Hosszú hadjárat', kor: 6 } };
 var TERJ_KOR = 6;      // hosszú hadjárat: legfeljebb ennyi terjeszkedő kör
 var ATKOTES = 2000;    // ennyi ezredmásodperc csend és átvezető képernyő van két jelenet között
 var TEMPO = 1.25;      // a jelenetek közti várakozás szorzója: nagyobb = lassabb, nyugodtabb játék
@@ -3763,10 +3763,10 @@ function hoditoIndul() {
     var m = tarol('mentes'); if (m && m.v !== 3) m = null; if (m && Date.now() - m.ido > 864e5) m = null;
     if (window.innerWidth < 700 && window.innerHeight > window.innerWidth) return telKezdo();
     test.className = ''; szinpad();
-    tvEl.innerHTML = '<div class="kezdo"><div class="u cim">HÓDÍTÓ</div><div class="alcim">Kvíz és hódítás a tévén, telefonnal a kézben</div><div id="khiba"></div><div class="gombok">' + (m && !CSAK_PROBA ? '<button class="gomb" id="kf">Folytatás</button>' : '') + (CSAK_PROBA ? '' : '<button class="gomb" id="kj">Játék a tévén</button>') + '<button class="gomb kek" id="kp">Próba: villám</button><button class="gomb kek" id="kh">Próba: hosszú</button><button class="gomb kek" id="kn">Próba: nagy térkép</button><button class="gomb kek" id="kt">Teszt mód</button></div></div>';
+    tvEl.innerHTML = '<div class="kezdo"><div class="u cim" id="cimke">HÓDÍTÓ</div><div class="alcim">Kvíz és hódítás a tévén, telefonnal a kézben</div><div id="khiba"></div><div class="gombok">' + (m && !CSAK_PROBA ? '<button class="gomb" id="kf">Folytatás</button>' : '') + (CSAK_PROBA ? '' : '<button class="gomb" id="kj">Játék a tévén</button>') + '<button class="gomb kek" id="kp">Próba: villám</button><button class="gomb kek" id="kh">Próba: hosszú</button><button class="gomb kek" id="kn">Próba: nagy térkép</button></div></div>';
     var T = SZP.T, sz = 'rbgy'; T.tul = {}; T.jel = {}; T.fenyes = T.cel = T.ki = null; MEGYEK.forEach(function (k) { var q = TERKEP[k].kp; T.tul[k] = sz[q[0] < 300 ? 0 : q[0] > 560 ? (q[1] < 180 ? 1 : 2) : 3]; }); T.bazis = { gy: 3, bo: 3, be: 3, to: 3 }; T.frissit();
     SZP.jelenet('terkep', { x: 480, y: 350, s: .62 });
-    $('#kp').onclick = function () { proba('villam'); }; $('#kh').onclick = function () { proba('hosszu'); }; $('#kn').onclick = function () { proba('villam', 'nagy'); }; $('#kt').onclick = tesztmod; if (!CSAK_PROBA) $('#kj').onclick = function () { online(); };
+    $('#kp').onclick = function () { proba('villam'); }; $('#kh').onclick = function () { proba('hosszu'); }; $('#kn').onclick = function () { proba('villam', 'nagy'); }; rejtett(); if (!CSAK_PROBA) $('#kj').onclick = function () { online(); };
     if ($('#kf')) $('#kf').onclick = function () { online(m); };
     meret(); bejon([$('.cim')], 'translate3d(0,-400px,0)'); bejon($$('.gombok .gomb'), 'translate3d(0,300px,0)', .08, .2); $('.gombok .gomb').focus();
   }
@@ -3813,9 +3813,12 @@ function hoditoIndul() {
       });
     }, 120);
   }
+  function rejtett() {   // a teszt módnak nincs gombja: a kezdőlapon ötször gyorsan a HÓDÍTÓ feliratra kell koppintani
+    var n = 0, u = 0; $('#cimke').onclick = function () { var m = Date.now(); n = m - u < 900 ? n + 1 : 1; u = m; if (n >= 5) tesztmod(); };
+  }
   function telKezdo() {
     test.className = 'csaktel'; meret();
-    telEl.innerHTML = '<div class="tel"><div class="lap"><div class="nagyuz"><div class="u" style="font-size:44px;color:#FFC02E">HÓDÍTÓ</div>' + (CSAK_PROBA ? 'Próbáld ki két robot ellen. Fent látod a tévét, lent a telefonod.' : 'Nyisd meg ezt az oldalt a tévén vagy egy laptopon, aztán olvasd be a képernyőn látható QR-kódot.') + '</div>' + (!CSAK_PROBA ? '<input class="mezo" id="kod" maxlength="4" placeholder="Szoba kódja" aria-label="Szoba kódja" autocomplete="off" style="text-transform:uppercase;text-align:center"><button class="gomb nagygomb" id="kb" style="margin-bottom:20px">Belépés</button>' : '') + '<button class="gomb kek nagygomb" id="kp" style="margin-bottom:22px">Próba: villámháború</button><button class="gomb kek nagygomb" id="kh" style="margin-bottom:22px">Próba: hosszú hadjárat</button><button class="gomb kek nagygomb" id="kn" style="margin-bottom:22px">Próba: Nagy-Magyarország</button><button class="gomb kek nagygomb" id="kt">Teszt mód</button></div></div>'; $('#kt').onclick = tesztmod;
+    telEl.innerHTML = '<div class="tel"><div class="lap"><div class="nagyuz"><div class="u" id="cimke" style="font-size:44px;color:#FFC02E">HÓDÍTÓ</div>' + (CSAK_PROBA ? 'Próbáld ki két robot ellen. Fent látod a tévét, lent a telefonod.' : 'Nyisd meg ezt az oldalt a tévén vagy egy laptopon, aztán olvasd be a képernyőn látható QR-kódot.') + '</div>' + (!CSAK_PROBA ? '<input class="mezo" id="kod" maxlength="4" placeholder="Szoba kódja" aria-label="Szoba kódja" autocomplete="off" style="text-transform:uppercase;text-align:center"><button class="gomb nagygomb" id="kb" style="margin-bottom:20px">Belépés</button>' : '') + '<button class="gomb kek nagygomb" id="kp" style="margin-bottom:22px">Próba: villámháború</button><button class="gomb kek nagygomb" id="kh" style="margin-bottom:22px">Próba: hosszú hadjárat</button><button class="gomb kek nagygomb" id="kn" style="margin-bottom:22px">Próba: Nagy-Magyarország</button></div></div>'; rejtett();
     $('#kp').onclick = function () { proba('villam'); }; $('#kh').onclick = function () { proba('hosszu'); }; $('#kn').onclick = function () { proba('villam', 'nagy'); }; if (!CSAK_PROBA) $('#kb').onclick = function () { var k = $('#kod').value.trim().toUpperCase(); if (/^[A-Z]{4}$/.test(k)) telefon(k); };
   }
   function telefon(kod) { test.className = 'csaktel'; meret(); new Tel(telEl, new PhpNet(kod), azon('pid')); }
@@ -3896,7 +3899,7 @@ if (!window.Promise)
 var CSAK_PROBA = /claude/.test(location.hostname);
 var IDO = { abcd: 20, tipp: 30, valaszt: 30 };
 var PONT = { bazis: 1000, terj: 200, oszt: 300, foglal: 400, ved: 100, bonusz: 50 };
-var MOD = { villam: { nev: 'Villámháború', kor: 4 }, hosszu: { nev: 'Hosszú hadjárat', kor: 6 } };
+var MOD = { villam: { nev: 'Villámháború', kor: 5 }, hosszu: { nev: 'Hosszú hadjárat', kor: 6 } };
 var TERJ_KOR = 6;
 var ATKOTES = 2000;
 var TEMPO = 1.25;
@@ -7823,7 +7826,7 @@ function hoditoIndul() {
             return telKezdo();
         test.className = '';
         szinpad();
-        tvEl.innerHTML = '<div class="kezdo"><div class="u cim">HÓDÍTÓ</div><div class="alcim">Kvíz és hódítás a tévén, telefonnal a kézben</div><div id="khiba"></div><div class="gombok">' + (m && !CSAK_PROBA ? '<button class="gomb" id="kf">Folytatás</button>' : '') + (CSAK_PROBA ? '' : '<button class="gomb" id="kj">Játék a tévén</button>') + '<button class="gomb kek" id="kp">Próba: villám</button><button class="gomb kek" id="kh">Próba: hosszú</button><button class="gomb kek" id="kn">Próba: nagy térkép</button><button class="gomb kek" id="kt">Teszt mód</button></div></div>';
+        tvEl.innerHTML = '<div class="kezdo"><div class="u cim" id="cimke">HÓDÍTÓ</div><div class="alcim">Kvíz és hódítás a tévén, telefonnal a kézben</div><div id="khiba"></div><div class="gombok">' + (m && !CSAK_PROBA ? '<button class="gomb" id="kf">Folytatás</button>' : '') + (CSAK_PROBA ? '' : '<button class="gomb" id="kj">Játék a tévén</button>') + '<button class="gomb kek" id="kp">Próba: villám</button><button class="gomb kek" id="kh">Próba: hosszú</button><button class="gomb kek" id="kn">Próba: nagy térkép</button></div></div>';
         var T = SZP.T, sz = 'rbgy';
         T.tul = {};
         T.jel = {};
@@ -7835,7 +7838,7 @@ function hoditoIndul() {
         $('#kp').onclick = function () { proba('villam'); };
         $('#kh').onclick = function () { proba('hosszu'); };
         $('#kn').onclick = function () { proba('villam', 'nagy'); };
-        $('#kt').onclick = tesztmod;
+        rejtett();
         if (!CSAK_PROBA)
             $('#kj').onclick = function () { online(); };
         if ($('#kf'))
@@ -7970,11 +7973,16 @@ function hoditoIndul() {
             });
         }, 120);
     }
+    function rejtett() {
+        var n = 0, u = 0;
+        $('#cimke').onclick = function () { var m = Date.now(); n = m - u < 900 ? n + 1 : 1; u = m; if (n >= 5)
+            tesztmod(); };
+    }
     function telKezdo() {
         test.className = 'csaktel';
         meret();
-        telEl.innerHTML = '<div class="tel"><div class="lap"><div class="nagyuz"><div class="u" style="font-size:44px;color:#FFC02E">HÓDÍTÓ</div>' + (CSAK_PROBA ? 'Próbáld ki két robot ellen. Fent látod a tévét, lent a telefonod.' : 'Nyisd meg ezt az oldalt a tévén vagy egy laptopon, aztán olvasd be a képernyőn látható QR-kódot.') + '</div>' + (!CSAK_PROBA ? '<input class="mezo" id="kod" maxlength="4" placeholder="Szoba kódja" aria-label="Szoba kódja" autocomplete="off" style="text-transform:uppercase;text-align:center"><button class="gomb nagygomb" id="kb" style="margin-bottom:20px">Belépés</button>' : '') + '<button class="gomb kek nagygomb" id="kp" style="margin-bottom:22px">Próba: villámháború</button><button class="gomb kek nagygomb" id="kh" style="margin-bottom:22px">Próba: hosszú hadjárat</button><button class="gomb kek nagygomb" id="kn" style="margin-bottom:22px">Próba: Nagy-Magyarország</button><button class="gomb kek nagygomb" id="kt">Teszt mód</button></div></div>';
-        $('#kt').onclick = tesztmod;
+        telEl.innerHTML = '<div class="tel"><div class="lap"><div class="nagyuz"><div class="u" id="cimke" style="font-size:44px;color:#FFC02E">HÓDÍTÓ</div>' + (CSAK_PROBA ? 'Próbáld ki két robot ellen. Fent látod a tévét, lent a telefonod.' : 'Nyisd meg ezt az oldalt a tévén vagy egy laptopon, aztán olvasd be a képernyőn látható QR-kódot.') + '</div>' + (!CSAK_PROBA ? '<input class="mezo" id="kod" maxlength="4" placeholder="Szoba kódja" aria-label="Szoba kódja" autocomplete="off" style="text-transform:uppercase;text-align:center"><button class="gomb nagygomb" id="kb" style="margin-bottom:20px">Belépés</button>' : '') + '<button class="gomb kek nagygomb" id="kp" style="margin-bottom:22px">Próba: villámháború</button><button class="gomb kek nagygomb" id="kh" style="margin-bottom:22px">Próba: hosszú hadjárat</button><button class="gomb kek nagygomb" id="kn" style="margin-bottom:22px">Próba: Nagy-Magyarország</button></div></div>';
+        rejtett();
         $('#kp').onclick = function () { proba('villam'); };
         $('#kh').onclick = function () { proba('hosszu'); };
         $('#kn').onclick = function () { proba('villam', 'nagy'); };
